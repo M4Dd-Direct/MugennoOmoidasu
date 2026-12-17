@@ -234,9 +234,9 @@ function makePlayer(tries=0){
   pl.classList.remove('nt');
   if(ytFail)return noVideo();
   if(!ytReady){if(tries>40)return noVideo();return setTimeout(()=>{if(pl.classList.contains('on'))makePlayer(tries+1)},100)}
-  yp=new YT.Player('yt',{videoId:YT_ID,playerVars:{controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,autoplay:1},
-    events:{onReady:e=>e.target.playVideo(),
-      onStateChange:e=>{if(e.data===1)pl.classList.add('nt');if(e.data===0)closePlayer(true)},
+  yp=new YT.Player('yt',{videoId:YT_ID,playerVars:{vq:'hd1080',controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,autoplay:1},
+    events:{onReady:e=>{try{e.target.setPlaybackQuality('hd1080')}catch(x){}e.target.playVideo()},
+      onStateChange:e=>{if(e.data===1){pl.classList.add('nt');try{e.target.setPlaybackQuality('hd1080')}catch(x){}}if(e.data===0)closePlayer(true)},
       onError:noVideo}});
 }
 function killPlayer(){
