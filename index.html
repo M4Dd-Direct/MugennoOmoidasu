@@ -68,8 +68,9 @@ h1{font-weight:800;font-size:34px;margin:22px 0 4px;letter-spacing:.08em;text-sh
 .rec svg{width:20px;height:20px}
 #pl{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center;overflow:hidden}
 #pl.on{display:flex}
-#pl video{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#pl.rot video{position:absolute;width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
+#pl #yt{width:100%;height:100%;border:0}
+#pl.nt #yt{pointer-events:none}
+#pl.rot #yt{position:absolute;width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
 #pl p{position:absolute;color:var(--dim);font-size:13px;letter-spacing:.2em;margin:0;text-align:center}
 #ach{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;width:min(94vw,420px);transform:translate(-50%,-200%);z-index:30;display:flex;gap:12px;align-items:center;padding:12px;background:#212121;border:4px solid #000;box-shadow:inset 0 0 0 3px #6b6b6b,0 6px 0 #0008;font-family:'Press Start 2P','Courier New',monospace;image-rendering:pixelated;cursor:pointer}
 #ach.in{animation:tin .6s steps(12) both}
@@ -114,7 +115,7 @@ h1{font-weight:800;font-size:34px;margin:22px 0 4px;letter-spacing:.08em;text-sh
 </section>
 
 <div id="ov"><div class="card" id="card"></div></div>
-<div id="pl"><video id="vid" playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video><p id="plmsg"></p></div>
+<div id="pl"><div id="yt"></div><p id="plmsg"></p></div>
 <div id="ach"><div class="ic" id="achIc"></div><div><div class="tt" id="achT"></div><div class="nm" id="achN"></div></div></div>
 
 <script>
@@ -213,32 +214,48 @@ function close(){
 }
 ov.addEventListener('click',()=>{if(!card.classList.contains('out'))close()});
 /* ====== RECAP & ACHIEVEMENT ======
-   VIDEO_SRC : file video di folder yang sama dengan html ini
+   YT_ID : kode video YouTube (bagian setelah youtu.be/)
    SOUND_URL : file suara (mis. "achievement.ogg"); kosong = pakai bunyi bawaan sederhana */
-const VIDEO_SRC="recap.mp4";
+const YT_ID="MbJ0HqnQWtY";
 const SOUND_URL="achievement.mp3";
 const ACH={
   title:"Pencapaian Didapatkan!",
   text:"Lima bulan, empat belas teman, satu cerita yang tidak akan hilang. Terima kasih sudah tumbuh bersama. Sampai jumpa di bab berikutnya."
 };
-const pl=document.getElementById('pl'),vid=document.getElementById('vid'),plmsg=document.getElementById('plmsg'),ach=document.getElementById('ach');
+const pl=document.getElementById('pl'),plmsg=document.getElementById('plmsg'),ach=document.getElementById('ach');
 let actx=null,achTimer=null;
 const fit=()=>{if(pl.classList.contains('on'))pl.classList.toggle('rot',innerHeight>innerWidth)};
 addEventListener('resize',fit);
+let yp=null,ytReady=false,ytFail=false;
+window.onYouTubeIframeAPIReady=()=>{ytReady=true};
+(function(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytFail=true};document.head.appendChild(s)})();
+function noVideo(){plmsg.textContent='Video YouTube belum bisa dimuat';setTimeout(()=>closePlayer(true),2200)}
+function makePlayer(tries=0){
+  pl.classList.remove('nt');
+  if(ytFail)return noVideo();
+  if(!ytReady){if(tries>40)return noVideo();return setTimeout(()=>{if(pl.classList.contains('on'))makePlayer(tries+1)},100)}
+  yp=new YT.Player('yt',{videoId:YT_ID,playerVars:{controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,autoplay:1},
+    events:{onReady:e=>e.target.playVideo(),
+      onStateChange:e=>{if(e.data===1)pl.classList.add('nt');if(e.data===0)closePlayer(true)},
+      onError:noVideo}});
+}
+function killPlayer(){
+  try{if(yp)yp.destroy()}catch(e){}
+  yp=null;
+  if(!document.getElementById('yt')){const d=document.createElement('div');d.id='yt';pl.insertBefore(d,plmsg)}
+}
 async function startRecap(){
   try{const AC=window.AudioContext||window.webkitAudioContext;actx=actx||new AC();actx.resume()}catch(e){}
   history.pushState({pl:1},'');
   plmsg.textContent='';pl.classList.add('on');document.body.classList.add('lock');
-  vid.src=VIDEO_SRC;vid.onended=()=>closePlayer(true);
-  vid.onerror=()=>{plmsg.textContent='Video belum dipasang ('+VIDEO_SRC+')';setTimeout(()=>closePlayer(true),2200)};
-  vid.play().catch(()=>{});
+  makePlayer();
   try{await pl.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}
   fit();setTimeout(fit,500);
 }
 function closePlayer(done,fromPop){
   if(!pl.classList.contains('on'))return;
-  pl.classList.remove('on','rot');document.body.classList.remove('lock');
-  vid.pause();vid.removeAttribute('src');vid.load();
+  pl.classList.remove('on','rot','nt');document.body.classList.remove('lock');
+  killPlayer();
   try{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock()}catch(e){}
   if(!fromPop&&history.state&&history.state.pl)history.back();
   if(done)setTimeout(showAch,600);
