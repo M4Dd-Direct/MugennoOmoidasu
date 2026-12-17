@@ -120,6 +120,24 @@ h1{font-weight:800;font-size:34px;margin:22px 0 4px;letter-spacing:.08em;text-sh
 <script>
 /* ====== EDIT DI SINI ======
    n = nama, m = kata-kata murid, p = alamat foto (kosongkan "" kalau belum ada) */
+/* ====== NAMA FILE FOTO (simpan di folder yang sama dengan html ini) ======
+   Format: .jpg, huruf kecil semua. Kalau ingin nama lain, ubah di sini. */
+const PHOTO={
+"Sensei Oya":"oya.jpg",
+"Afan Maulana Malik":"afan.jpg",
+"Peni Nurhasanah":"peni.jpg",
+"Chelsi Gracia":"chelsi.jpg",
+"Demitri Putra Radhitya":"demitri.jpg",
+"Dwi Gita Rosa":"gita.jpg",
+"Ferdi Satria":"ferdi.jpg",
+"Isma Nurhakiki Alifah":"isma.jpg",
+"Lilin Herlina":"lilin.jpg",
+"Nadia Pebrianti":"nadia.jpg",
+"Neng Rahil Oktavia Plorita":"rahil.jpg",
+"Renald Tirta":"renald.jpg",
+"Della Selvia":"della.jpg",
+"Ade Kurniawan":"ade.jpg"
+};
 /* s:true = kartu spesial sensei (sub = subjudul Jepang). Sensei selalu ditaruh paling atas. */
 const MURID=[
 {s:true,n:"Sensei Oya",sub:"先生、ありがとうございました。",m:"Sensei Oya, terima kasih sudah menjadi bagian penting dari perjalanan kami selama di sini. Kami datang dengan kemampuan yang berbeda-beda, masih banyak yang belum kami pahami, dan terkadang membuat kesalahan. Namun, melalui proses belajar ini kami mendapatkan lebih dari sekadar pelajaran bahasa Jepang. Kami belajar tentang kedisiplinan, tanggung jawab, dan bagaimana mempersiapkan masa depan. Semoga Sensei selalu sehat dan terus menginspirasi banyak murid lainnya. Suatu hari nanti, semoga kami bisa bertemu kembali dengan membawa kabar baik.",p:""},
@@ -185,7 +203,8 @@ function open(i){
   </div>`;
   card.querySelector('h3').textContent=x.n;
   card.querySelector('.msg').append(x.m);
-  if(x.p){const im=new Image();im.src=x.p;im.alt=x.n;card.querySelector('.photo').appendChild(im)}
+  const src=x.p||PHOTO[x.n];
+  if(src){const im=new Image();im.alt=x.n;im.onerror=()=>im.remove();im.src=src;card.querySelector('.photo').appendChild(im)}
   card.className='card in'+(S?' sensei':'');ov.classList.add('on');document.body.classList.add('lock');
 }
 function close(){
@@ -197,7 +216,7 @@ ov.addEventListener('click',()=>{if(!card.classList.contains('out'))close()});
    VIDEO_SRC : file video di folder yang sama dengan html ini
    SOUND_URL : file suara (mis. "achievement.ogg"); kosong = pakai bunyi bawaan sederhana */
 const VIDEO_SRC="recap.mp4";
-const SOUND_URL="";
+const SOUND_URL="achievement.mp3";
 const ACH={
   title:"Pencapaian Didapatkan!",
   text:"Lima bulan, empat belas teman, satu cerita yang tidak akan hilang. Terima kasih sudah tumbuh bersama. Sampai jumpa di bab berikutnya."
@@ -231,7 +250,10 @@ document.getElementById('recBtn').addEventListener('click',startRecap);
 const PX=["..r..r..",".r.rr.r.","r.rrrr.r",".rrwwrr.","r.rwwr.r","...gg...","...gg...","..gggg.."],CL={r:'#e01b24',w:'#f1e9da',g:'#2f9e44'};
 document.getElementById('achIc').innerHTML='<svg viewBox="0 0 8 8">'+PX.map((r,y)=>[...r].map((c,x)=>CL[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${CL[c]}"/>`:'').join('')).join('')+'</svg>';
 function sfx(){
-  if(SOUND_URL){const a=new Audio(SOUND_URL);a.play().catch(()=>{});return}
+  if(SOUND_URL){let d=0;const f=()=>{if(!d){d=1;synth()}};const a=new Audio(SOUND_URL);a.onerror=f;a.play().catch(f);return}
+  synth();
+}
+function synth(){
   if(!actx)return;
   [523,659,784,1047].forEach((f,i)=>{
     const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.11;
