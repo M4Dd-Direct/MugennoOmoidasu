@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ムゲン クラス · あの5ヶ月の物語</title>
+<meta name="claude:search" content="Situs kenangan perpisahan kelas ムゲン クラス (Kelas Mugen) untuk layar ponsel portrait. Ada halaman pembuka, daftar nama teman sekelas, dan kartu bergaya kartu koleksi berisi foto dan pesan tiap murid. Tema hitam merah ala pamflet Jepang dengan bunga red spider lily.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--red:#c1121f;--red2:#7a0a12;--cream:#f1e9da;--dim:#8d8577;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Shippori Mincho',serif;max-width:480px;margin-inline:auto;overflow-x:hidden}
+body.lock{overflow:hidden}
+/* HOME */
+#home{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px;cursor:pointer;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2a0508 0,#0a0a0a 65%)}
+#home::before{content:"";position:absolute;width:150vw;height:150vw;max-width:720px;max-height:720px;top:50%;left:50%;transform:translate(-50%,-62%);border-radius:50%;background:radial-gradient(circle,var(--red) 0,var(--red) 38%,transparent 39%);opacity:.9;filter:blur(.3px)}
+#home>*{position:relative}
+.hero{width:min(78vw,320px);animation:sway 9s ease-in-out infinite;filter:drop-shadow(0 0 18px #000)}
+@keyframes sway{50%{transform:rotate(6deg) scale(1.03)}}
+.vert{position:absolute!important;right:22px;top:70px;writing-mode:vertical-rl;letter-spacing:.3em;font-size:13px;color:var(--cream);opacity:.8}
+.vert2{position:absolute!important;left:22px;bottom:90px;writing-mode:vertical-rl;letter-spacing:.4em;font-size:12px;color:var(--dim)}
+h1{font-weight:800;font-size:34px;margin:22px 0 4px;letter-spacing:.08em;text-shadow:0 2px 14px #000}
+.sub{font-size:13px;letter-spacing:.35em;color:var(--red);background:var(--cream);padding:3px 12px;font-weight:800}
+.quote{margin-top:22px;font-size:17px;line-height:1.8;text-shadow:0 2px 10px #000}
+.hint{position:absolute!important;bottom:26px;font-size:12px;color:var(--dim);letter-spacing:.2em;animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.3;transform:translateY(5px)}}
+.petal{position:absolute!important;top:-40px;opacity:.55;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh) rotate(260deg)}}
+/* LIST */
+#list{padding:44px 22px 70px;background:var(--bg)}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.head h2{margin:0;font-size:20px;letter-spacing:.2em}
+.head i{flex:1;height:1px;background:linear-gradient(90deg,var(--red),transparent)}
+.head small{color:var(--dim);font-size:12px}
+.it{display:flex;align-items:center;gap:14px;width:100%;background:transparent;border:0;border-bottom:1px solid #2a2a2a;border-left:3px solid var(--red2);color:var(--cream);font:inherit;text-align:left;padding:16px 12px;margin-bottom:6px;cursor:pointer;opacity:0;transform:translateX(-18px);transition:.5s,background .2s,border-color .2s}
+.it.show{opacity:1;transform:none}
+.it:active{background:#2a070a;border-left-color:var(--red)}
+.it b{color:var(--red);font-size:13px;width:26px}
+.it span{flex:1;font-size:19px;font-weight:500;letter-spacing:.05em}
+.it svg{width:26px;height:26px;opacity:.7}
+.foot{margin-top:40px;text-align:center;color:var(--dim);font-size:12px;letter-spacing:.3em}
+/* CARD */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;perspective:1100px;z-index:9}
+#ov.on{display:flex}
+.card{width:min(88vw,360px);aspect-ratio:3/5;max-height:94svh;position:relative;border-radius:18px;padding:12px;background:linear-gradient(145deg,#d9232f,#6b0810 55%,#c1121f);box-shadow:0 20px 60px #000,0 0 40px #c1121f55;transform-style:preserve-3d;cursor:pointer}
+.card.in{animation:fin .7s cubic-bezier(.2,.9,.3,1.2) both}
+.card.out{animation:fout .6s cubic-bezier(.6,0,.8,.4) both}
+@keyframes fin{from{transform:translateZ(-900px) scale(.2) rotateY(90deg) rotateZ(-25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fout{to{transform:translateZ(-1100px) translateY(-120px) scale(.1) rotateY(-70deg) rotateZ(35deg);opacity:0}}
+.in2{height:100%;border-radius:10px;background:#0d0d0d;padding:12px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;border:1px solid #ffffff22}
+.in2::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff14 45%,#c1121f22 55%,transparent 70%);background-size:250% 100%;animation:holo 4s linear infinite;pointer-events:none;z-index:3}
+@keyframes holo{to{background-position:-250% 0}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2}
+.top h3{margin:0;font-size:24px;font-weight:800;letter-spacing:.06em}
+.top em{font-style:normal;font-size:11px;color:var(--red);border:1px solid var(--red);padding:2px 7px;letter-spacing:.2em}
+.beads{height:8px;flex:none;background:radial-gradient(circle,var(--red) 2.6px,transparent 3.2px) 0 50%/14px 8px repeat-x;opacity:.9}
+.photo{flex:none;aspect-ratio:3/2;width:100%;border:2px solid var(--cream);outline:1px solid var(--red);outline-offset:3px;background:repeating-linear-gradient(45deg,#1a1a1a 0 10px,#141414 10px 20px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--dim);font-size:12px;letter-spacing:.3em;position:relative;overflow:hidden;z-index:2}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo svg{width:46px;opacity:.5}
+.msg{flex:1;min-height:0;overflow:auto;background:#17100f;border:1px solid #3a1a1c;border-radius:6px;padding:12px 14px;font-size:13.5px;line-height:1.7;position:relative;z-index:2}
+.msg::before{content:"“";color:var(--red);font-size:30px;line-height:0;vertical-align:-10px;margin-right:3px}
+.cl{position:absolute;width:64px;z-index:1;opacity:.9}
+.tl{top:-14px;left:-14px}.br{bottom:-14px;right:-14px;transform:rotate(180deg)}
+.tap{text-align:center;font-size:10px;color:var(--dim);letter-spacing:.25em;position:relative;z-index:2}
+.rec{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:34px;padding:16px;background:var(--red);color:var(--cream);border:2px solid var(--cream);outline:1px solid var(--red);outline-offset:4px;font:800 18px 'Shippori Mincho',serif;letter-spacing:.3em;cursor:pointer}
+.rec:active{background:var(--red2)}
+.rec svg{width:20px;height:20px}
+#pl{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center;overflow:hidden}
+#pl.on{display:flex}
+#pl video{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#pl.rot video{position:absolute;width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
+#pl p{position:absolute;color:var(--dim);font-size:13px;letter-spacing:.2em;margin:0;text-align:center}
+#ach{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;width:min(94vw,420px);transform:translate(-50%,-200%);z-index:30;display:flex;gap:12px;align-items:center;padding:12px;background:#212121;border:4px solid #000;box-shadow:inset 0 0 0 3px #6b6b6b,0 6px 0 #0008;font-family:'Press Start 2P','Courier New',monospace;image-rendering:pixelated;cursor:pointer}
+#ach.in{animation:tin .6s steps(12) both}
+#ach.out{animation:tout .6s steps(12) both}
+@keyframes tin{from{transform:translate(-50%,-200%)}to{transform:translate(-50%,0)}}
+@keyframes tout{from{transform:translate(-50%,0)}to{transform:translate(-50%,-200%)}}
+#ach .ic{flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:#4a0b10;border:3px solid #c1121f;box-shadow:inset 0 0 0 2px #00000066}
+#ach .ic svg{width:40px;height:40px;shape-rendering:crispEdges}
+#ach .tt{color:#ffff55;font-size:10px;line-height:1.6;margin-bottom:8px}
+#ach .nm{color:#fff;font-size:9px;line-height:1.9}
+.it.sensei{border-left-color:#d6b25e;background:linear-gradient(90deg,#2a2210,transparent);margin-bottom:16px}
+.it.sensei b{color:#d6b25e;font-size:16px}
+.it.sensei span{color:#f3dfa8}
+.it.sensei span::after{content:" 先生";font-size:12px;color:#d6b25e;letter-spacing:.2em}
+.jp{text-align:center;font-size:15px;color:#d6b25e;letter-spacing:.25em;position:relative;z-index:2}
+.card.sensei{background:linear-gradient(145deg,#f3dfa8,#a9822f 45%,#e6c77a 70%,#8a6a22);box-shadow:0 20px 60px #000,0 0 50px #d6b25e55;aspect-ratio:3/5.6;border-radius:6px}
+.sensei .in2{background:#0b0908;border:1px solid #d6b25e66;border-radius:3px;outline:1px solid #d6b25e55;outline-offset:-6px;padding:16px}
+.sensei .top h3{color:#f3dfa8;font-size:26px;letter-spacing:.12em}
+.sensei .top em{background:var(--red);color:var(--cream);border-color:var(--red);font-weight:800;padding:4px 8px}
+.sensei .beads{background-image:radial-gradient(circle,#d6b25e 2.6px,transparent 3.2px)}
+.sensei .photo{border-color:#d6b25e;outline-color:#d6b25e88;aspect-ratio:4/3}
+.sensei .msg{background:#14100a;border-color:#5a4720;color:#f3e9d0}
+.sensei .msg::before{color:#d6b25e}
+</style>
+</head>
+<body>
+<section id="home">
+  <div class="vert">あの5ヶ月の物語</div>
+  <div class="vert2">彼岸花</div>
+  <div class="hero" id="hero"></div>
+  <h1>ムゲン クラス</h1>
+  <div class="sub">KELAS MUGEN</div>
+  <p class="quote">Awal mula perjalanan kita.<br>Lima bulan, satu kelas,<br>tak ada yang benar-benar usai.</p>
+  <div class="hint">TAP ATAU GULIR ↓</div>
+</section>
+
+<section id="list">
+  <div class="head"><h2>名前</h2><i></i><small id="cnt"></small></div>
+  <div id="names"></div>
+  <button class="rec" id="recBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>RECAP</button>
+  <div class="foot">また会う日まで</div>
+</section>
+
+<div id="ov"><div class="card" id="card"></div></div>
+<div id="pl"><video id="vid" playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video><p id="plmsg"></p></div>
+<div id="ach"><div class="ic" id="achIc"></div><div><div class="tt" id="achT"></div><div class="nm" id="achN"></div></div></div>
+
+<script>
+/* ====== EDIT DI SINI ======
+   n = nama, m = kata-kata murid, p = alamat foto (kosongkan "" kalau belum ada) */
+/* s:true = kartu spesial sensei (sub = subjudul Jepang). Sensei selalu ditaruh paling atas. */
+const MURID=[
+{s:true,n:"Sensei Oya",sub:"先生、ありがとうございました。",m:"Sensei Oya, terima kasih sudah menjadi bagian penting dari perjalanan kami selama di sini. Kami datang dengan kemampuan yang berbeda-beda, masih banyak yang belum kami pahami, dan terkadang membuat kesalahan. Namun, melalui proses belajar ini kami mendapatkan lebih dari sekadar pelajaran bahasa Jepang. Kami belajar tentang kedisiplinan, tanggung jawab, dan bagaimana mempersiapkan masa depan. Semoga Sensei selalu sehat dan terus menginspirasi banyak murid lainnya. Suatu hari nanti, semoga kami bisa bertemu kembali dengan membawa kabar baik.",p:""},
+{n:"Afan Maulana Malik",m:"Fan, jangan terlalu sering menunggu orang lain memulai percakapan. Kadang kamu cuma perlu menyapa duluan, bertanya hal sederhana, atau sekadar ikut ngobrol. Jangan takut nggak punya teman, lihat saja sekarang, temanmu sudah cukup banyak kok! Percaya deh, dunia nggak seseram yang ada di pikiranmu. Terus belajar membuka diri dan jangan takut menjadi dirimu sendiri.",p:""},
+{n:"Peni Nurhasanah",m:"Peni, aku tahu kamu punya banyak ambisi dan keinginan besar. Itu hal yang bagus, tapi jangan sampai keinginan untuk selalu berhasil justru membuatmu lupa menikmati prosesnya. Nggak semua omongan orang harus dipikirkan, apalagi kalau nggak membangun. Sesekali berhenti sebentar, tarik napas, dan nikmati apa yang sudah berhasil kamu capai. Kamu nggak harus membuktikan semuanya kepada semua orang.",p:""},
+{n:"Chelsi Gracia",m:"Chelsi, setiap orang punya waktunya masing-masing untuk berkembang. Jadi, jangan terlalu sering membandingkan perjalananmu dengan orang lain. Kita nggak pernah benar-benar tahu seberapa jauh perjalanan seseorang. Tetaplah melangkah dengan caramu sendiri, sekecil apa pun kemajuannya. Semoga suatu hari nanti kita bisa melihat kembali perjalanan ini dan bangga dengan diri kita yang sekarang.",p:""},
+{n:"Demitri Putra Radhitya",m:"Demitri, hidup nggak selalu berjalan sesuai rencana. Kadang kita berhasil, kadang harus mengulang dari awal. Tapi jangan jadikan kegagalan sebagai alasan untuk berhenti mencoba. Nggak apa-apa kalau belum tahu semuanya sekarang. Kita masih punya banyak waktu untuk belajar, salah, memperbaiki diri, dan tumbuh menjadi lebih baik. Semangat terus mengejar apa yang kamu inginkan!",p:""},
+{n:"Dwi Gita Rosa",m:"Gita, satu hal yang ingin kusampaikan: jangan terlalu cepat panik menghadapi sesuatu. Nggak semua masalah harus diselesaikan dalam satu detik. Kalau keadaan mulai terasa membingungkan, coba tarik napas, buang perlahan, lalu pikirkan baik-baik sebelum mengambil keputusan. Percayalah, kamu boleh salah dan kamu nggak harus selalu punya jawaban saat itu juga. Pelan-pelan saja, semuanya bisa dipelajari.",p:""},
+{n:"Ferdi Satria",m:"Ferdi, terkadang yang paling sulit bukan memulai sesuatu, tetapi tetap melanjutkannya ketika semangat mulai berkurang. Semoga kamu selalu punya alasan untuk terus berusaha, bahkan ketika keadaan nggak sesuai harapan. Jangan terlalu sibuk memikirkan seberapa jauh orang lain sudah berjalan. Fokus saja pada langkahmu sendiri. Sedikit demi sedikit, asal terus bergerak.",p:""},
+{n:"Isma Nurhakiki Alifah",m:"Ka Isma, terima kasih banyak sudah menjadi sosok kakak bagi kami. Kamu selalu berusaha membimbing adik-adikmu agar bisa melangkah menuju masa depan yang lebih baik. Secara pribadi, aku juga berterima kasih karena kehadiran Kakak membuatku nggak terlalu takut untuk salah melangkah. Semoga di tengah kesibukan mengejar impian, Kakak juga nggak lupa menjaga diri sendiri. Orang yang sering menguatkan orang lain juga pantas untuk dikuatkan.",p:""},
+{n:"Lilin Herlina",m:"Lilin, jangan terlalu keras pada diri sendiri. Kita semua sedang belajar menjalani hidup, dan nggak ada yang benar-benar punya semua jawabannya. Kalau suatu hari keadaan terasa sulit, ingat bahwa beristirahat bukan berarti menyerah. Hargai setiap kemajuan kecil yang sudah kamu buat. Semoga kamu selalu punya keberanian untuk mencoba hal baru dan menemukan jalan terbaik untuk dirimu sendiri.",p:""},
+{n:"Nadia Pebrianti",m:"Nadia, jangan sampai rasa takut membuatmu melewatkan kesempatan yang sebenarnya bisa membawa banyak hal baik. Kadang kita terlalu sibuk memikirkan kemungkinan gagal sampai lupa bahwa kita juga punya kemungkinan berhasil. Coba saja dulu, pelajari sisanya sambil berjalan. Semoga ke depannya kamu semakin berani mengambil kesempatan dan nggak ragu mengejar hal-hal yang kamu impikan.",p:""},
+{n:"Neng Rahil Oktavia Plorita",m:"Rahil, nggak perlu terburu-buru untuk mencapai semuanya. Kita punya perjalanan dan waktunya masing-masing. Jangan merasa tertinggal hanya karena melihat orang lain sudah sampai di tempat yang berbeda. Nikmati prosesnya, kumpulkan pengalaman, dan jangan lupa menikmati hal-hal sederhana di sepanjang perjalanan. Semoga suatu hari nanti kamu sampai di tempat yang selama ini kamu impikan.",p:""},
+{n:"Renald Tirta",m:"Renald, akan selalu ada masa ketika usaha kita terasa belum membuahkan hasil. Tapi bukan berarti semua yang sudah dilakukan menjadi sia-sia. Terus belajar, perbaiki apa yang kurang, dan jangan takut memulai kembali. Jangan terlalu memikirkan hasil akhirnya sampai lupa menikmati perjalanan. Semoga semua usaha yang sedang kamu perjuangkan suatu hari membuahkan hasil yang membanggakan.",p:""},
+{n:"Della Selvia",m:"Della, di tengah banyaknya tuntutan dan harapan dalam hidup, jangan sampai kamu lupa dengan apa yang sebenarnya kamu inginkan. Nggak harus selalu mengikuti jalan orang lain, karena belum tentu jalan mereka cocok untukmu. Berani menentukan pilihan sendiri, belajar dari setiap pengalaman, dan jangan takut kalau perjalananmu sedikit berbeda. Semoga kamu selalu menemukan alasan untuk berkembang dan bahagia.",p:""},
+{n:"Ade Kurniawan",m:"Ade, kita mungkin belum tahu akan dibawa ke mana perjalanan hidup setelah ini. Tapi satu hal yang pasti, jangan berhenti belajar dan memperbaiki diri. Nggak perlu menjadi orang yang paling hebat, cukup berusaha menjadi lebih baik dari dirimu yang kemarin. Jangan takut menghadapi tantangan baru. Semoga banyak kesempatan baik datang dan semua rencana ke depan bisa berjalan lancar.",p:""}
+];
+/* ====== BUNGA RED SPIDER LILY (SVG) ====== */
+function lily(c1,c2){
+  let s='';
+  for(let i=0;i<6;i++){
+    s+=`<g transform="rotate(${i*60})"><path d="M0 0C4-24 30-46 54-33" fill="none" stroke="${c1}" stroke-width="3.2" stroke-linecap="round"/><path d="M54-33C58-30 60-24 58-20" fill="none" stroke="${c1}" stroke-width="2" stroke-linecap="round"/></g>`;
+    s+=`<g transform="rotate(${i*60+30})"><path d="M0 0C2-30 24-62 46-66" fill="none" stroke="${c2}" stroke-width="1.3" stroke-linecap="round"/><circle cx="46" cy="-66" r="2.6" fill="${c2}"/></g>`;
+  }
+  return `<svg viewBox="-75 -75 150 150" xmlns="http://www.w3.org/2000/svg">${s}<circle r="4" fill="${c2}"/></svg>`;
+}
+document.getElementById('hero').innerHTML=lily('#0a0a0a','#f1e9da');
+/* kelopak jatuh di homescreen */
+const home=document.getElementById('home');
+for(let i=0;i<7;i++){
+  const d=document.createElement('div');d.className='petal';
+  d.style.cssText=`left:${Math.random()*92}%;width:${22+Math.random()*26}px;animation-duration:${11+Math.random()*10}s;animation-delay:${-Math.random()*16}s`;
+  d.innerHTML=lily('#c1121f','#c1121f');home.appendChild(d);
+}
+/* tap / scroll dari homescreen ke daftar */
+const go=()=>document.getElementById('list').scrollIntoView({behavior:'smooth'});
+home.addEventListener('click',go);
+/* daftar nama */
+const box=document.getElementById('names');
+document.getElementById('cnt').textContent=MURID.filter(y=>!y.s).length+' murid + sensei';
+MURID.forEach((x,i)=>{
+  const b=document.createElement('button');b.className='it';
+  if(x.s)b.classList.add('sensei');
+  b.innerHTML=`<b>${x.s?'先':String(MURID.slice(0,i).filter(y=>!y.s).length+1).padStart(2,'0')}</b><span></span>${lily(x.s?'#d6b25e':'#c1121f','#f1e9da')}`;
+  b.querySelector('span').textContent=x.n;
+  b.style.transitionDelay=(i%4)*60+'ms';
+  b.onclick=()=>open(i);box.appendChild(b);
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.it').forEach(e=>io.observe(e));
+/* kartu */
+const ov=document.getElementById('ov'),card=document.getElementById('card');
+function open(i){
+  const x=MURID[i],S=!!x.s;
+  card.innerHTML=`<div class="cl tl">${lily('#c1121f','#f1e9da')}</div><div class="cl br">${lily('#c1121f','#f1e9da')}</div>
+  <div class="in2">
+    <div class="top"><h3></h3><em>${S?'先生':'ムゲン'}</em></div>
+    <div class="beads"></div>
+    ${S?'<div class="jp">'+x.sub+'</div>':''}<div class="photo"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>FOTO</div>
+    <div class="beads"></div>
+    <div class="msg"></div>
+    <div class="tap">TAP UNTUK KEMBALI</div>
+  </div>`;
+  card.querySelector('h3').textContent=x.n;
+  card.querySelector('.msg').append(x.m);
+  if(x.p){const im=new Image();im.src=x.p;im.alt=x.n;card.querySelector('.photo').appendChild(im)}
+  card.className='card in'+(S?' sensei':'');ov.classList.add('on');document.body.classList.add('lock');
+}
+function close(){
+  card.className='card out'+(card.classList.contains('sensei')?' sensei':'');
+  setTimeout(()=>{ov.classList.remove('on');document.body.classList.remove('lock')},560);
+}
+ov.addEventListener('click',()=>{if(!card.classList.contains('out'))close()});
+/* ====== RECAP & ACHIEVEMENT ======
+   VIDEO_SRC : file video di folder yang sama dengan html ini
+   SOUND_URL : file suara (mis. "achievement.ogg"); kosong = pakai bunyi bawaan sederhana */
+const VIDEO_SRC="recap.mp4";
+const SOUND_URL="";
+const ACH={
+  title:"Pencapaian Didapatkan!",
+  text:"Lima bulan, empat belas teman, satu cerita yang tidak akan hilang. Terima kasih sudah tumbuh bersama. Sampai jumpa di bab berikutnya."
+};
+const pl=document.getElementById('pl'),vid=document.getElementById('vid'),plmsg=document.getElementById('plmsg'),ach=document.getElementById('ach');
+let actx=null,achTimer=null;
+const fit=()=>{if(pl.classList.contains('on'))pl.classList.toggle('rot',innerHeight>innerWidth)};
+addEventListener('resize',fit);
+async function startRecap(){
+  try{const AC=window.AudioContext||window.webkitAudioContext;actx=actx||new AC();actx.resume()}catch(e){}
+  history.pushState({pl:1},'');
+  plmsg.textContent='';pl.classList.add('on');document.body.classList.add('lock');
+  vid.src=VIDEO_SRC;vid.onended=()=>closePlayer(true);
+  vid.onerror=()=>{plmsg.textContent='Video belum dipasang ('+VIDEO_SRC+')';setTimeout(()=>closePlayer(true),2200)};
+  vid.play().catch(()=>{});
+  try{await pl.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}
+  fit();setTimeout(fit,500);
+}
+function closePlayer(done,fromPop){
+  if(!pl.classList.contains('on'))return;
+  pl.classList.remove('on','rot');document.body.classList.remove('lock');
+  vid.pause();vid.removeAttribute('src');vid.load();
+  try{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock()}catch(e){}
+  if(!fromPop&&history.state&&history.state.pl)history.back();
+  if(done)setTimeout(showAch,600);
+}
+addEventListener('popstate',()=>closePlayer(false,true));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)closePlayer(false)});
+document.getElementById('recBtn').addEventListener('click',startRecap);
+/* ikon pixel bunga */
+const PX=["..r..r..",".r.rr.r.","r.rrrr.r",".rrwwrr.","r.rwwr.r","...gg...","...gg...","..gggg.."],CL={r:'#e01b24',w:'#f1e9da',g:'#2f9e44'};
+document.getElementById('achIc').innerHTML='<svg viewBox="0 0 8 8">'+PX.map((r,y)=>[...r].map((c,x)=>CL[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${CL[c]}"/>`:'').join('')).join('')+'</svg>';
+function sfx(){
+  if(SOUND_URL){const a=new Audio(SOUND_URL);a.play().catch(()=>{});return}
+  if(!actx)return;
+  [523,659,784,1047].forEach((f,i)=>{
+    const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.11;
+    o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
+    o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.32);
+  });
+}
+function hideAch(){
+  clearTimeout(achTimer);
+  if(!ach.classList.contains('in'))return;
+  ach.className='out';setTimeout(()=>{ach.className=''},600);
+}
+function showAch(){
+  document.getElementById('achT').textContent=ACH.title;
+  document.getElementById('achN').textContent=ACH.text;
+  ach.className='in';sfx();
+  achTimer=setTimeout(hideAch,7000);
+}
+ach.addEventListener('click',hideAch);
+</script>
+</body>
+</html>
