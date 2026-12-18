@@ -70,6 +70,10 @@ h1{font-weight:800;font-size:34px;margin:22px 0 4px;letter-spacing:.08em;text-sh
 #pl.on{display:flex}
 #pl #yt{width:100%;height:100%;border:0}
 #pl.nt #yt{pointer-events:none}
+#pl video{display:none;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#000}
+#pl.vd video{display:block}
+#pl.vd #yt{display:none}
+#pl.rot.vd video{position:absolute;width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
 #pl.rot #yt{position:absolute;width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
 #pl p{position:absolute;color:var(--dim);font-size:13px;letter-spacing:.2em;margin:0;text-align:center}
 #ach{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;width:min(94vw,420px);transform:translate(-50%,-200%);z-index:30;display:flex;gap:12px;align-items:center;padding:12px;background:#212121;border:4px solid #000;box-shadow:inset 0 0 0 3px #6b6b6b,0 6px 0 #0008;font-family:'Press Start 2P','Courier New',monospace;image-rendering:pixelated;cursor:pointer}
@@ -115,7 +119,7 @@ h1{font-weight:800;font-size:34px;margin:22px 0 4px;letter-spacing:.08em;text-sh
 </section>
 
 <div id="ov"><div class="card" id="card"></div></div>
-<div id="pl"><div id="yt"></div><p id="plmsg"></p></div>
+<div id="pl"><video id="vid" playsinline webkit-playsinline disablepictureinpicture preload="auto"></video><div id="yt"></div><p id="plmsg"></p></div>
 <div id="ach"><div class="ic" id="achIc"></div><div><div class="tt" id="achT"></div><div class="nm" id="achN"></div></div></div>
 
 <script>
@@ -214,16 +218,28 @@ function close(){
 }
 ov.addEventListener('click',()=>{if(!card.classList.contains('out'))close()});
 /* ====== RECAP & ACHIEVEMENT ======
+   VIDEO_URL : file video sendiri (mis. "recap.mp4") di folder yang sama; kosongkan "" kalau hanya mau YouTube.
+               Kalau file tidak ditemukan, otomatis pindah ke YouTube.
    YT_ID : kode video YouTube (bagian setelah youtu.be/)
-   SOUND_URL : file suara (mis. "achievement.ogg"); kosong = pakai bunyi bawaan sederhana */
+   SOUND_URL : suara achievement (file mp3 di folder yang sama); kosongkan "" kalau tidak mau ada suara
+   BGM_URL : lagu latar (file mp3 di folder yang sama), berulang terus, otomatis berhenti saat recap dan lanjut sesudahnya */
+const VIDEO_URL="recap.mp4";
 const YT_ID="MbJ0HqnQWtY";
 const SOUND_URL="achievement.mp3";
+const BGM_URL="bgm.mp3";
 const ACH={
   title:"Pencapaian Didapatkan!",
   text:"Lima bulan, empat belas teman, satu cerita yang tidak akan hilang. Terima kasih sudah tumbuh bersama. Sampai jumpa di bab berikutnya."
 };
-const pl=document.getElementById('pl'),plmsg=document.getElementById('plmsg'),ach=document.getElementById('ach');
-let actx=null,achTimer=null;
+const pl=document.getElementById('pl'),vid=document.getElementById('vid'),plmsg=document.getElementById('plmsg'),ach=document.getElementById('ach');
+let achTimer=null,bgmOn=false;
+const bgm=BGM_URL?new Audio(BGM_URL):null;
+if(bgm){bgm.loop=true;bgm.volume=.5;bgm.preload='auto'}
+function bgmStart(){bgmOn=true;if(bgm&&!pl.classList.contains('on'))bgm.play().catch(()=>{})}
+function bgmPause(){if(bgm)bgm.pause()}
+function bgmResume(){if(bgm&&bgmOn)bgm.play().catch(()=>{})}
+['click','touchend','keydown'].forEach(ev=>addEventListener(ev,bgmStart,{once:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgmPause();else if(!pl.classList.contains('on'))bgmResume()});
 const fit=()=>{if(pl.classList.contains('on'))pl.classList.toggle('rot',innerHeight>innerWidth)};
 addEventListener('resize',fit);
 let yp=null,ytReady=false,ytFail=false;
@@ -234,8 +250,8 @@ function makePlayer(tries=0){
   pl.classList.remove('nt');
   if(ytFail)return noVideo();
   if(!ytReady){if(tries>40)return noVideo();return setTimeout(()=>{if(pl.classList.contains('on'))makePlayer(tries+1)},100)}
-  yp=new YT.Player('yt',{videoId:YT_ID,playerVars:{vq:'hd1080',controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,autoplay:1},
-    events:{onReady:e=>{try{e.target.setPlaybackQuality('hd1080')}catch(x){}e.target.playVideo()},
+  yp=new YT.Player('yt',{videoId:YT_ID,playerVars:{vq:'hd1080',cc_load_policy:0,controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,autoplay:1},
+    events:{onReady:e=>{try{e.target.unloadModule('captions');e.target.unloadModule('cc');e.target.setPlaybackQuality('hd1080')}catch(x){}e.target.playVideo()},
       onStateChange:e=>{if(e.data===1){pl.classList.add('nt');try{e.target.setPlaybackQuality('hd1080')}catch(x){}}if(e.data===0)closePlayer(true)},
       onError:noVideo}});
 }
@@ -244,20 +260,29 @@ function killPlayer(){
   yp=null;
   if(!document.getElementById('yt')){const d=document.createElement('div');d.id='yt';pl.insertBefore(d,plmsg)}
 }
+function playVid(){
+  if(!VIDEO_URL)return makePlayer();
+  pl.classList.add('vd');
+  vid.onended=()=>closePlayer(true);
+  vid.onerror=()=>{vid.onerror=null;pl.classList.remove('vd');vid.removeAttribute('src');makePlayer()};
+  vid.src=VIDEO_URL;
+  vid.play().catch(()=>{});
+}
 async function startRecap(){
-  try{const AC=window.AudioContext||window.webkitAudioContext;actx=actx||new AC();actx.resume()}catch(e){}
+  bgmPause();
   history.pushState({pl:1},'');
   plmsg.textContent='';pl.classList.add('on');document.body.classList.add('lock');
-  makePlayer();
+  playVid();
   try{await pl.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}
   fit();setTimeout(fit,500);
 }
 function closePlayer(done,fromPop){
   if(!pl.classList.contains('on'))return;
-  pl.classList.remove('on','rot','nt');document.body.classList.remove('lock');
-  killPlayer();
+  pl.classList.remove('on','rot','nt','vd');document.body.classList.remove('lock');
+  vid.onended=vid.onerror=null;vid.pause();vid.removeAttribute('src');vid.load();killPlayer();
   try{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock()}catch(e){}
   if(!fromPop&&history.state&&history.state.pl)history.back();
+  bgmResume();
   if(done)setTimeout(showAch,600);
 }
 addEventListener('popstate',()=>closePlayer(false,true));
@@ -266,17 +291,11 @@ document.getElementById('recBtn').addEventListener('click',startRecap);
 /* ikon pixel bunga */
 const PX=["..r..r..",".r.rr.r.","r.rrrr.r",".rrwwrr.","r.rwwr.r","...gg...","...gg...","..gggg.."],CL={r:'#e01b24',w:'#f1e9da',g:'#2f9e44'};
 document.getElementById('achIc').innerHTML='<svg viewBox="0 0 8 8">'+PX.map((r,y)=>[...r].map((c,x)=>CL[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${CL[c]}"/>`:'').join('')).join('')+'</svg>';
+const sfxA=SOUND_URL?new Audio(SOUND_URL):null;
+if(sfxA)sfxA.preload='auto';
 function sfx(){
-  if(SOUND_URL){let d=0;const f=()=>{if(!d){d=1;synth()}};const a=new Audio(SOUND_URL);a.onerror=f;a.play().catch(f);return}
-  synth();
-}
-function synth(){
-  if(!actx)return;
-  [523,659,784,1047].forEach((f,i)=>{
-    const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.11;
-    o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
-    o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.32);
-  });
+  if(!sfxA)return;
+  sfxA.currentTime=0;sfxA.play().catch(()=>{});
 }
 function hideAch(){
   clearTimeout(achTimer);
